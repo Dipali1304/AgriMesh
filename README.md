@@ -1,4 +1,7 @@
-# AgriMesh
+# AgriMesh — Smart Village Resource Management
+
+A Flask web application for connecting farmers and villagers to share agricultural resources, exchange surplus produce, and manage local requirements.
+
 
 ```
 pip install -r requirements.txt
@@ -12,5 +15,5 @@ Run tests: `python test_app.py`
 ## Admin panel
 
 1. Register a normal account on the site.
-2. Run `flask --app app make-admin 9876543210` (use that account's mobile number).
+2. Run `flask --app app make-admin mobile_number` (use that account's mobile number).
 3. Log in and click **Admin**.
