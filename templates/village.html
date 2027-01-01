@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Village Board{% endblock %}
+{% block content %}
+{% for heading, rows in [('Available resources', resources), ('Open requirements', requirements)] %}
+<div class="panel">
+    <h2>{{ heading }}</h2>
+    {% if rows %}
+    <div class="table-wrap"><table>
+        <tr><th>Item</th><th>Quantity</th><th>Farmer</th><th>Village</th><th>Mobile</th></tr>
+        {% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.quantity }}</td><td>{{ r.farmer }}</td><td>{{ r.village }}</td><td>{{ r.mobile }}</td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p>Nothing listed by other farmers yet.</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

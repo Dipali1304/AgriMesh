@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Register' if mode == 'register' else 'Login' }}{% endblock %}
+{% block body %}
+<main class="auth-page">
+    <div class="auth-container">
+        <a href="{{ url_for('home') }}" class="auth-logo">AgriMesh<span>.</span></a>
+        <div class="auth-card">
+            <h1>{{ 'Join AgriMesh' if mode == 'register' else 'Welcome back' }}</h1>
+            <p class="auth-description">{{ 'Create your farmer account.' if mode == 'register' else 'Log in to your farmer portal.' }}</p>
+            {% for message in get_flashed_messages() %}<div class="notice">{{ message }}</div>{% endfor %}
+            <form method="post">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                {% if mode == 'register' %}
+                <label for="name">Full name</label>
+                <input id="name" name="name" maxlength="100" value="{{ request.form.name }}" required>
+                <label for="village">Village</label>
+                <input id="village" name="village" maxlength="100" value="{{ request.form.village }}" required>
+                {% endif %}
+                <label for="mobile">Mobile number</label>
+                <input id="mobile" name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" value="{{ request.form.mobile }}" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" {% if mode == 'register' %}minlength="8"{% endif %} required>
+                <button class="auth-submit">{{ 'Register' if mode == 'register' else 'Login' }}</button>
+            </form>
+            <p class="auth-switch">
+                {% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Login</a>
+                {% else %}New farmer? <a href="{{ url_for('register') }}">Register</a>{% endif %}
+            </p>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-home">Back to home</a>
+    </div>
+</main>
+{% endblock %}

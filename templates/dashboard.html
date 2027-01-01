@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<p>Welcome, {{ g.user.name }} ({{ g.user.village }})</p>
+<div class="panel data-grid">
+    {% for table, count in counts.items() %}
+    <a class="data-card" href="{{ url_for('records', table=table) }}"><strong>{{ count }}</strong>{{ table|title }}</a>
+    {% endfor %}
+</div>
+<div class="panel">
+    <h2>Upcoming harvests</h2>
+    {% if upcoming %}
+    <div class="table-wrap"><table>
+        <tr><th>Crop</th><th>Expected harvest</th><th>Status</th></tr>
+        {% for c in upcoming %}<tr><td>{{ c.name }}</td><td>{{ c.harvest_date }}</td><td class="status">{{ c.status }}</td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p>No upcoming harvests yet.</p>{% endif %}
+</div>
+{% endblock %}

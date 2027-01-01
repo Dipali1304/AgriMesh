@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}All {{ table|title }}{% endblock %}
+{% block content %}
+<div class="panel">
+    <div class="table-wrap"><table>
+        <tr><th>Farmer</th><th>Village</th>{% for f in fields %}<th>{{ f[1] }}</th>{% endfor %}<th>Action</th></tr>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row.farmer }}</td><td>{{ row.village }}</td>
+            {% for f in fields %}<td>{{ row[f[0]] }}</td>{% endfor %}
+            <td>
+                <details><summary>Delete</summary>
+                    <form class="inline-form" method="post" action="{{ url_for('admin_delete_record', table=table, record_id=row.id) }}">
+                        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                        <button class="action-btn">Confirm delete</button>
+                    </form>
+                </details>
+            </td>
+        </tr>
+        {% else %}<tr><td colspan="{{ fields|length + 3 }}">No records yet.</td></tr>
+        {% endfor %}
+    </table></div>
+</div>
+{% endblock %}

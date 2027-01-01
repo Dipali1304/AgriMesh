@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriMesh | Smart Village Farmer Portal</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a href="#" class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AgriMesh Logo">
+        <span>AgriMesh<span class="dot">.</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#community">Community</a>
+    </div>
+
+    <div class="nav-actions">
+        <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+
+        <a href="{{ url_for('register') }}" class="register-btn">
+            Register <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            <i class="fa-solid fa-seedling"></i>
+            SMART VILLAGE FARMER PORTAL
+        </div>
+
+        <h1>
+            Growing Together.
+            <span>Farming Smarter.</span>
+        </h1>
+
+        <p>
+            Your farm deserves smarter management.
+            Record your crops, track your harvests and manage
+            your agricultural resources — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Register as a Farmer
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('login') }}" class="secondary-btn">
+                <i class="fa-solid fa-user"></i>
+                Farmer Login
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+
+            <div class="hero-stat">
+                <span>01</span>
+                <p>Manage your farm</p>
+            </div>
+
+            <div class="hero-stat">
+                <span>02</span>
+                <p>Track your crops</p>
+            </div>
+
+            <div class="hero-stat">
+                <span>03</span>
+                <p>Grow together</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIVE LOCATION MAP -->
+    <div class="hero-visual">
+
+        <div id="farmerMap"></div>
+
+        <div class="floating-card">
+
+            <div class="floating-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div>
+                <h4>Live Farm Location</h4>
+                <p>GPS location detection</p>
+            </div>
+
+        </div>
+
+        <div class="photo-caption">
+
+            <span>YOUR LOCATION</span>
+
+            <h3 id="locationName">
+                Detecting your location...
+            </h3>
+
+            <p id="coordinates">
+                Please allow location access.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="intro" id="about">
+
+    <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+             alt="Agricultural farm">
+    </div>
+
+    <div class="intro-content">
+
+        <span class="section-label">ABOUT AGRIMESH</span>
+
+        <h2>
+            A smarter way to
+            <span>manage farming.</span>
+        </h2>
+
+        <p>
+            AgriMesh is designed to help farmers manage their
+            agricultural activities through a simple digital platform.
+            It helps farmers maintain crop records and manage
+            their farm resources efficiently.
+        </p>
+
+        <div class="intro-points">
+
+            <div>
+                <i class="fa-solid fa-circle-check"></i>
+                Easy farmer registration
+            </div>
+
+            <div>
+                <i class="fa-solid fa-circle-check"></i>
+                Agricultural resource management
+            </div>
+
+            <div>
+                <i class="fa-solid fa-circle-check"></i>
+                Crop and harvest tracking
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('register') }}" class="text-link">
+            Get Started <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">WHAT WE OFFER</span>
+            <h2>Everything your farm needs.</h2>
+        </div>
+
+        <p>
+            Simple tools to organize your agricultural
+            activities and improve farm management.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-photo">
+                <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=800"
+                     alt="Farmer working">
+                <span class="photo-number">01</span>
+            </div>
+
+            <div class="feature-content">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <h3>Farmer Management</h3>
+
+                <p>
+                    Register and maintain farmer profiles
+                    and personal information.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-photo">
+                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=800"
+                     alt="Green crops">
+                <span class="photo-number">02</span>
+            </div>
+
+            <div class="feature-content">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <h3>Crop Management</h3>
+
+                <p>
+                    Add crops, record sowing dates
+                    and track expected harvests.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-photo">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800"
+                     alt="Agricultural resources">
+                <span class="photo-number">03</span>
+            </div>
+
+            <div class="feature-content">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+
+                <h3>Resource Management</h3>
+
+                <p>
+                    Maintain agricultural resource
+                    information in one place.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HIGHLIGHT -->
+<section class="highlight">
+
+    <div class="highlight-content">
+
+        <span class="section-label">SMART FARMING</span>
+
+        <h2>
+            Better records.
+            <span>Better decisions.</span>
+        </h2>
+
+        <p>
+            Keep your crop information organized and
+            access your agricultural records whenever
+            you need them.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="primary-btn">
+            Explore Your Portal
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="highlight-image">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1000"
+             alt="Agricultural field">
+    </div>
+
+</section>
+
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+
+    <div class="community-text">
+
+        <span class="section-label">OUR VISION</span>
+
+        <h2>
+            Growing stronger
+            <span>together.</span>
+        </h2>
+
+        <p>
+            AgriMesh aims to connect farmers through
+            technology and encourage better agricultural
+            resource management.
+        </p>
+
+        <div class="community-features">
+
+            <div>
+                <i class="fa-solid fa-check-circle"></i>
+                Better resource utilization
+            </div>
+
+            <div>
+                <i class="fa-solid fa-check-circle"></i>
+                Organized agricultural information
+            </div>
+
+            <div>
+                <i class="fa-solid fa-check-circle"></i>
+                Stronger farming communities
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('register') }}" class="community-btn">
+            Join AgriMesh
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="community-visual">
+
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1000"
+             alt="Nature and agriculture">
+
+        <div class="future-label">
+            SMARTER VILLAGES
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+
+    <div class="cta-icon">
+        <i class="fa-solid fa-seedling"></i>
+    </div>
+
+    <span>START YOUR JOURNEY</span>
+
+    <h2>
+        Let's grow
+        <span>together.</span>
+    </h2>
+
+    <p>
+        Take the first step towards smarter
+        agricultural management with AgriMesh.
+    </p>
+
+    <a href="{{ url_for('register') }}" class="cta-btn">
+        Register as a Farmer
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="AgriMesh">
+                <span>AgriMesh<span class="dot">.</span></span>
+            </div>
+
+            <p>
+                Smart farming solutions for better
+                agricultural resource management.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="#">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Account</h4>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>AgriMesh</h4>
+            <a href="#community">Our Vision</a>
+            <a href="#features">Services</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 AgriMesh. All rights reserved.</p>
+
+        <p>Growing Together. Farming Smarter.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- LEAFLET MAP JAVASCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const locationName = document.getElementById("locationName");
+    const coordinates = document.getElementById("coordinates");
+
+    if (!navigator.geolocation) {
+
+        locationName.textContent = "Location not supported";
+        coordinates.textContent = "Please use a supported browser.";
+
+        return;
+    }
+
+    locationName.textContent = "Please allow location access";
+    coordinates.textContent = "Waiting for GPS permission...";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function (position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            // Create map using current GPS coordinates
+            const map = L.map("farmerMap").setView(
+                [latitude, longitude], 15
+            );
+
+            // OpenStreetMap tiles
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution: "&copy; OpenStreetMap contributors",
+                    maxZoom: 19
+                }
+            ).addTo(map);
+
+            // Add farmer location marker
+            L.marker([latitude, longitude])
+                .addTo(map)
+                .bindPopup("Your Current Location")
+                .openPopup();
+
+            // Display GPS coordinates
+            coordinates.textContent =
+                "Latitude: " + latitude.toFixed(5) +
+                " | Longitude: " + longitude.toFixed(5);
+
+            locationName.textContent = "Current location detected";
+
+            // Fetch readable address
+            fetch(
+                "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+                encodeURIComponent(latitude) +
+                "&lon=" +
+                encodeURIComponent(longitude)
+            )
+
+            .then(function (response) {
+
+                if (!response.ok) {
+                    throw new Error("Address lookup failed");
+                }
+
+                return response.json();
+
+            })
+
+            .then(function (data) {
+
+                if (data && data.display_name) {
+                    locationName.textContent = data.display_name;
+                }
+
+            })
+
+            .catch(function () {
+                // Coordinates remain visible if address lookup fails.
+            });
+
+            setTimeout(function () {
+                map.invalidateSize();
+            }, 200);
+
+        },
+
+
+        function (error) {
+
+            if (error.code === 1) {
+
+                locationName.textContent = "Permission denied";
+
+                coordinates.textContent =
+                    "Please allow location access in browser settings.";
+
+            } else if (error.code === 2) {
+
+                locationName.textContent = "Location unavailable";
+
+                coordinates.textContent =
+                    "Your device could not detect its location.";
+
+            } else if (error.code === 3) {
+
+                locationName.textContent = "Request timed out";
+
+                coordinates.textContent =
+                    "Please refresh and try again.";
+
+            } else {
+
+                locationName.textContent = "Unable to fetch location";
+
+                coordinates.textContent =
+                    "Check your browser location settings.";
+
+            }
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 60000
+        }
+
+    );
+
+});
+
+</script>
+
+</body>
+</html>

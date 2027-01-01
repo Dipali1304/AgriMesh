@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AgriMesh{% endblock %} | AgriMesh</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% block body %}
+<main class="app-shell">
+    <div class="app-header">
+        <div>
+            <span class="section-label">AGRIMESH PORTAL</span>
+            <h1>{{ self.title() }}</h1>
+        </div>
+        <nav class="app-nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('records', table='crops') }}">Crops</a>
+            <a href="{{ url_for('records', table='resources') }}">Resources</a>
+            <a href="{{ url_for('records', table='requirements') }}">Requirements</a>
+            <a href="{{ url_for('village') }}">Village</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            {% if g.user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+            <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="action-btn">Logout</button>
+            </form>
+        </nav>
+    </div>
+    {% for message in get_flashed_messages() %}<div class="notice">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+{% endblock %}
+</body>
+</html>

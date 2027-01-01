@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="panel">
+    <h2>{{ 'Edit record' if record_id else 'Add new' }}</h2>
+    <form method="post" class="app-form">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        {% for column, label, kind, choices in fields %}
+        <label>{{ label }}
+            {% if choices %}
+            <select name="{{ column }}">
+                {% for c in choices %}<option {% if record and record[column] == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+            </select>
+            {% else %}
+            <input name="{{ column }}" type="{{ kind }}" {% if kind == 'number' %}step="any" min="0.01"{% endif %} maxlength="100" value="{{ record[column] if record else '' }}" required>
+            {% endif %}
+        </label>
+        {% endfor %}
+        <button>Save</button>
+    </form>
+</div>
+<div class="panel">
+    <h2>{{ title }}</h2>
+    {% if rows %}
+    <div class="table-wrap"><table>
+        <tr>{% for f in fields %}<th>{{ f[1] }}</th>{% endfor %}<th>Actions</th></tr>
+        {% for row in rows %}
+        <tr>
+            {% for f in fields %}<td>{{ row[f[0]] }}</td>{% endfor %}
+            <td>
+                <a class="small-btn" href="{{ url_for('records', table=table, record_id=row.id) }}">Edit</a>
+                <form class="inline-form" method="post" action="{{ url_for('delete', table=table, record_id=row.id) }}">
+                    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                    <button class="action-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table></div>
+    {% else %}<p>Nothing added yet.</p>{% endif %}
+</div>
+{% endblock %}
